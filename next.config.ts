@@ -9,6 +9,11 @@ const nextConfig: NextConfig = {
         hostname: "*.cdninstagram.com",
         port: "",
       },
+      {
+        protocol: "https",
+        hostname: "cereal.cat",
+        port: "",
+      },
     ],
   },
 };

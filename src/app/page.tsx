@@ -15,6 +15,15 @@ type IgData = {
   data: { id: string }[];
 };
 
+type IgError = {
+  error: {
+    message: string;
+    type: string;
+    code: number;
+    fbtrace_id: string;
+  };
+};
+
 type PhotoData = {
   caption: string;
   id: number;
@@ -42,18 +51,33 @@ export default async function Home(props: HomeProps) {
     const mediaRes = await fetch(
       `https://graph.instagram.com/v21.0/${igId}/media?access_token=${igAccessToken}`
     );
-    const mediaResJson: IgData = await mediaRes.json();
-    const index = Math.floor(Math.random() * mediaResJson.data.length);
-    const data = mediaResJson.data[index];
-    igMediaId = data.id;
+    const mediaResJson: IgData | IgError = await mediaRes.json();
+
+    if ("data" in mediaResJson) {
+      const index = Math.floor(Math.random() * mediaResJson.data.length);
+      const data = mediaResJson.data[index];
+      igMediaId = data.id;
+    }
   }
   const mediaFields = ["caption", "permalink", "media_url", "timestamp"].join(
     ","
   );
+
   const photoRes = await fetch(
     `https://graph.instagram.com/v21.0/${igMediaId}?fields=${mediaFields}&access_token=${igAccessToken}`
   );
-  const photoResJson: PhotoData = await photoRes.json();
+  let photoResJson: PhotoData | IgError = await photoRes.json();
+
+  if ("error" in photoResJson) {
+    photoResJson = {
+      caption: "cereal.cat",
+      id: 0,
+      media_url: "https://cereal.cat/avatar.jpg",
+      permalink: "https://www.instagram.com/cereal.cat/",
+      timestamp: new Date().toISOString(),
+    };
+  }
+
   const { caption, permalink, media_url: mediaUrl, timestamp } = photoResJson;
 
   const mediaDate = new Date(timestamp);
