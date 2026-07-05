@@ -11,7 +11,7 @@ const nextConfig: NextConfig = {
       },
       {
         protocol: "https",
-        hostname: "cereal.cat",
+        hostname: "cat.kitayo.si",
         port: "",
       },
     ],

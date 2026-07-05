@@ -49,7 +49,7 @@ export default async function Home(props: HomeProps) {
   let igMediaId = mediaId ? mediaId.toString() : null;
   if (!igMediaId) {
     const mediaRes = await fetch(
-      `https://graph.instagram.com/v21.0/${igId}/media?access_token=${igAccessToken}`
+      `https://graph.instagram.com/v21.0/${igId}/media?access_token=${igAccessToken}`,
     );
     const mediaResJson: IgData | IgError = await mediaRes.json();
 
@@ -60,11 +60,11 @@ export default async function Home(props: HomeProps) {
     }
   }
   const mediaFields = ["caption", "permalink", "media_url", "timestamp"].join(
-    ","
+    ",",
   );
 
   const photoRes = await fetch(
-    `https://graph.instagram.com/v21.0/${igMediaId}?fields=${mediaFields}&access_token=${igAccessToken}`
+    `https://graph.instagram.com/v21.0/${igMediaId}?fields=${mediaFields}&access_token=${igAccessToken}`,
   );
   let photoResJson: PhotoData | IgError = await photoRes.json();
 
@@ -72,7 +72,7 @@ export default async function Home(props: HomeProps) {
     photoResJson = {
       caption: "cereal.cat",
       id: 0,
-      media_url: "https://cereal.cat/avatar.jpg",
+      media_url: "https://cat.kitayo.si/avatar.jpg",
       permalink: "https://www.instagram.com/cereal.cat/",
       timestamp: new Date().toISOString(),
     };
